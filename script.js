@@ -3,13 +3,18 @@
   - Set the couple/family names, welcome text, and event details.
   - Replace each event mapUrl and MAIN_VENUE.mapUrl with your own Google Maps links.
   - WEDDING_DATE is the Baraat date; set each event's countdownDate for its start time.
-  - Edit EVENT_MENUS below to personalize each event's dishes.
+  - Edit SHARED_EVENT_MENU below to update the current menu for all events.
+  - Assign different arrays in EVENT_MENUS if an event needs its own dishes.
   - Put the music file at /audio/music.mp3.
   - Share event-specific links such as ?invite=mehndi or combine ids with commas.
 */
 const WEDDING_DATE = new Date("2026-12-10T19:00:00");
 const BRIDE_NAME = "Anmol";
 const GROOM_NAME = "Tariq";
+const BRIDE_DISPLAY_NAME = "Anmol Arshad";
+const GROOM_DISPLAY_NAME = "Mehar Tariq";
+const BRIDE_PARENTAGE = "Daughter of Muhammad Arshad";
+const GROOM_PARENTAGE = "Son of Muhammad Arif";
 const WELCOME_MESSAGE = "Together with our families, we joyfully invite you to celebrate our wedding.";
 const BRIDE_FAMILY = "[Bride's parents' names]";
 const GROOM_FAMILY = "[Groom's parents' names]";
@@ -53,26 +58,16 @@ const EVENTS = [
   }
 ];
 
-// Sample dishes for each event; edit these lists to match the catering.
+const SHARED_EVENT_MENU = [
+  { name: "Starters", icon: "starter", dishes: ["Water", "Cold drinks", "Biryani", "Salad"] },
+  { name: "Main Course", icon: "main", dishes: ["Beef qorma"] },
+  { name: "Breads & Sides", icon: "sides", dishes: ["Naan"] },
+  { name: "Desserts", icon: "dessert", dishes: ["Feerni"] }
+];
 const EVENT_MENUS = {
-  mehndi: [
-    { name: "Starters", icon: "starter", dishes: ["Chicken samosa", "Vegetable pakora", "Chana chaat", "Dahi bhallay"] },
-    { name: "Main Course", icon: "main", dishes: ["Chicken biryani", "Chicken karahi", "Daal makhni", "Vegetable pulao"] },
-    { name: "Breads & Sides", icon: "sides", dishes: ["Roghni naan", "Tandoori roti", "Raita", "Fresh salad"] },
-    { name: "Desserts", icon: "dessert", dishes: ["Gulab jamun", "Kheer", "Jalebi", "Ice cream"] }
-  ],
-  baraat: [
-    { name: "Starters", icon: "starter", dishes: ["Chicken corn soup", "Fish fingers", "Chicken spring rolls", "Mint chutney"] },
-    { name: "Main Course", icon: "main", dishes: ["Mutton biryani", "Chicken handi", "Mutton qorma", "Daal makhni"] },
-    { name: "Breads & Sides", icon: "sides", dishes: ["Roghni naan", "Garlic naan", "Raita", "Kachumber salad"] },
-    { name: "Desserts", icon: "dessert", dishes: ["Gulab jamun", "Shahi tukray", "Gajar ka halwa", "Ice cream"] }
-  ],
-  walima: [
-    { name: "Starters", icon: "starter", dishes: ["Chicken chow mein", "Dynamite chicken", "Vegetable spring rolls", "Chilli sauce"] },
-    { name: "Main Course", icon: "main", dishes: ["Chicken biryani", "Mutton karahi", "Chicken qorma", "Vegetable pulao"] },
-    { name: "Breads & Sides", icon: "sides", dishes: ["Tandoori naan", "Roghni naan", "Raita", "Fresh salad"] },
-    { name: "Desserts", icon: "dessert", dishes: ["Gulab jamun", "Kheer", "Ras malai", "Ice cream"] }
-  ]
+  mehndi: SHARED_EVENT_MENU,
+  baraat: SHARED_EVENT_MENU,
+  walima: SHARED_EVENT_MENU
 };
 
 const $ = (selector, root = document) => root.querySelector(selector);
@@ -83,10 +78,10 @@ const dateFormatter = new Intl.DateTimeFormat("en", {
   year: "numeric"
 });
 const MENU_ICON_PATHS = {
-  starter: '<path d="M10 34h44c0 12-9 20-22 20S10 46 10 34z"/><path d="M22 26c-3-4 3-6 0-10M32 26c-3-4 3-6 0-10M42 26c-3-4 3-6 0-10"/><circle class="dot" cx="32" cy="44" r="2.5"/>',
-  main: '<path d="M8 36h48c0 12-10 20-24 20S8 48 8 36z"/><path d="M14 36c2-14 34-14 36 0"/><circle class="dot" cx="32" cy="24" r="2.5"/>',
-  sides: '<circle cx="32" cy="32" r="22"/><path d="M20 24c6 3 6 13 0 16M32 18c6 6 6 22 0 28M44 24c-6 3-6 13 0 16"/><circle class="dot" cx="32" cy="32" r="2.5"/>',
-  dessert: '<path d="M12 28h40l-5 24H17z"/><path d="M18 28c0-10 6-16 14-16s14 6 14 16"/><circle class="dot" cx="32" cy="20" r="2.5"/>'
+  starter: '<ellipse class="food-fill" cx="32" cy="39" rx="23" ry="13"/><path d="M9 39c3 9 11 14 23 14s20-5 23-14"/><path class="food-fill" d="m15 34 7-12 8 12zm17 0 7-12 8 12z"/><circle class="food-accent" cx="24" cy="42" r="2"/><circle class="food-accent" cx="37" cy="42" r="2"/><path d="M24 28h1m14 0h1"/>',
+  main: '<path class="food-fill" d="M10 35h44c-1 12-9 19-22 19s-21-7-22-19z"/><path d="M10 35c4-5 40-5 44 0"/><path class="food-fill" d="M18 33c-2-4 1-8 6-8s8 4 6 8zm16 0c-2-4 1-8 6-8s8 4 6 8z"/><path class="food-accent" d="M29 24c-5-5-2-9 2-11 4 4 4 8-2 11zm4 1c2-6 7-7 10-4-2 5-5 7-10 4z"/>',
+  sides: '<ellipse class="food-fill" cx="26" cy="39" rx="20" ry="13" transform="rotate(-12 26 39)"/><ellipse class="food-fill" cx="40" cy="29" rx="17" ry="11" transform="rotate(12 40 29)"/><path d="M15 37c5-3 10-3 15 0m3-12c4-2 8-2 12 0"/><circle class="food-accent" cx="21" cy="42" r="1.5"/><circle class="food-accent" cx="39" cy="31" r="1.5"/>',
+  dessert: '<path class="food-fill" d="M13 35h38c-1 11-8 17-19 17s-18-6-19-17z"/><ellipse class="food-fill" cx="32" cy="35" rx="19" ry="6"/><path d="M48 13 38 32"/><circle class="food-accent" cx="27" cy="33" r="1.5"/><circle class="food-accent" cx="36" cy="36" r="1.5"/><path class="food-accent" d="M30 30c2-5 6-5 8-3-2 4-5 5-8 3z"/>'
 };
 const monthYearFormatter = new Intl.DateTimeFormat("en", {
   month: "long",
@@ -132,8 +127,10 @@ function invitationDateLabel() {
 }
 
 function setInvitationContent() {
-  $("#bride-name").textContent = BRIDE_NAME;
-  $("#groom-name").textContent = GROOM_NAME;
+  $("#bride-name").textContent = BRIDE_DISPLAY_NAME;
+  $("#groom-name").textContent = GROOM_DISPLAY_NAME;
+  $("#bride-parentage").textContent = BRIDE_PARENTAGE;
+  $("#groom-parentage").textContent = GROOM_PARENTAGE;
   $("#envelope-names").textContent = `${BRIDE_NAME} & ${GROOM_NAME}`;
   $("#bride-family").textContent = BRIDE_FAMILY;
   $("#groom-family").textContent = GROOM_FAMILY;
@@ -492,7 +489,7 @@ function splitHeroNames() {
     element.replaceChildren(...[...name].map((character, index) => {
       const letter = document.createElement("span");
       letter.textContent = character === " " ? "\u00a0" : character;
-      letter.style.animationDelay = `${(nameIndex ? 1.45 : .55) + index * .09}s`;
+      letter.style.animationDelay = `${(nameIndex ? 2.3 : .55) + index * .065}s`;
       return letter;
     }));
   });

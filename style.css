@@ -393,6 +393,12 @@ a { color: inherit; }
   line-height: 1.08;
 }
 .couple-name span { display: inline-block; opacity: 0; filter: blur(6px); transform: translateY(28px); }
+.hero-parentage {
+  margin: 0;
+  color: var(--sand);
+  font: italic 600 clamp(.9rem, 3.4vw, 1.12rem)/1.25 "Cormorant Garamond", Georgia, serif;
+  opacity: 0;
+}
 .ampersand {
   margin: 4px 0;
   color: var(--brass);
@@ -429,10 +435,12 @@ a { color: inherit; }
 }
 .hero.is-ready .hero-kicker { animation: fade-rise .8s .25s forwards; }
 .hero.is-ready #bride-name span { animation: letter-rise .7s forwards; }
-.hero.is-ready .ampersand { animation: fade-rise .7s 1.2s forwards; }
+.hero.is-ready #bride-parentage { animation: fade-rise .7s 1.9s forwards; }
+.hero.is-ready .ampersand { animation: fade-rise .7s 2.2s forwards; }
 .hero.is-ready #groom-name span { animation: letter-rise .7s forwards; }
-.hero.is-ready .welcome-message { animation: fade-rise .8s 2s forwards; }
-.hero.is-ready .wedding-date-pill { animation: fade-rise .8s 2.25s forwards; }
+.hero.is-ready #groom-parentage { animation: fade-rise .7s 3.65s forwards; }
+.hero.is-ready .welcome-message { animation: fade-rise .8s 4.1s forwards; }
+.hero.is-ready .wedding-date-pill { animation: fade-rise .8s 4.35s forwards; }
 .hero.is-ready .wedding-date-pill::after { animation: shine 4s 3s infinite; }
 @keyframes letter-rise { to { opacity: 1; filter: none; transform: none; } }
 @keyframes fade-rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
@@ -756,6 +764,8 @@ a { color: inherit; }
 }
 .menu-icon { display: block; width: clamp(82px, 21vw, 132px); height: auto; color: var(--olive); }
 .menu-icon .dot { fill: var(--brass); stroke: none; }
+.menu-icon .food-fill { fill: var(--sand); }
+.menu-icon .food-accent { fill: var(--brass); stroke: none; }
 .menu-card-name { color: var(--olive-dark); font: 600 clamp(1.05rem, 3.8vw, 1.55rem)/1.15 "Cormorant Garamond", Georgia, serif; }
 .menu-card-hint { color: var(--brass); font-size: .64rem; letter-spacing: .12em; text-transform: uppercase; }
 .menu-card-back .menu-card-name { margin-bottom: 4px; color: var(--sand); }
@@ -876,6 +886,7 @@ a { color: inherit; }
   .intro-side-bloom { width: 22px; height: 22px; padding: 3px; }
   .bloom-left { left: 3px; }
   .bloom-right { right: 3px; }
+  .couple-name { font-size: clamp(2rem, 9.5vw, 2.7rem); white-space: nowrap; }
   .section-postmark {
     top: 10px;
     right: 22px;
@@ -932,6 +943,6 @@ a { color: inherit; }
   .leaf { display: none; }
   .reveal { opacity: 1; transform: none; }
   .couple-name span { opacity: 1; filter: none; transform: none; }
-  .hero-kicker, .ampersand, .welcome-message, .wedding-date-pill { opacity: 1; transform: none; }
+  .hero-kicker, .hero-parentage, .ampersand, .welcome-message, .wedding-date-pill { opacity: 1; transform: none; }
   .branch path { stroke-dashoffset: 0; }
 }
