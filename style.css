@@ -75,7 +75,7 @@ a { color: inherit; }
   gap: 25px;
   padding: max(24px, env(safe-area-inset-top)) 20px max(24px, env(safe-area-inset-bottom));
   background: radial-gradient(circle at center, rgba(108,116,84,.28), transparent 44%), var(--olive-dark);
-  transition: opacity 1.2s ease, visibility 1.2s ease, transform 1.4s cubic-bezier(.2,.7,.2,1);
+  transition: opacity 1s ease, visibility 1s ease, transform 1s cubic-bezier(.2,.7,.2,1);
 }
 .intro::before {
   position: absolute;
@@ -150,17 +150,36 @@ a { color: inherit; }
 .envelope-card {
   position: absolute;
   z-index: 1;
-  inset: 10px 9% auto;
-  display: grid;
+  top: 10px;
+  left: 9%;
+  width: 82%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   height: 170px;
-  place-items: center;
   overflow: hidden;
-  border: 1px solid var(--brass);
-  border-radius: 6px;
+  border: 2px solid var(--brass);
+  border-radius: 3px;
   background: var(--cream);
   color: var(--olive);
   font-size: clamp(2rem, 9vw, 2.6rem);
-  transition: transform 1.25s .3s cubic-bezier(.22,1,.36,1);
+  box-shadow: 0 12px 35px rgba(42,46,26,.2);
+  transition:
+    top 1.4s cubic-bezier(.4,0,.2,1),
+    left 1.4s cubic-bezier(.4,0,.2,1),
+    right 1.4s cubic-bezier(.4,0,.2,1),
+    width 1.4s cubic-bezier(.4,0,.2,1),
+    height 1.4s cubic-bezier(.4,0,.2,1),
+    transform 1.4s cubic-bezier(.4,0,.2,1);
+}
+.envelope-card::before {
+  position: absolute;
+  z-index: 1;
+  inset: 7px;
+  border: 1px solid rgba(169,139,78,.58);
+  content: "";
+  pointer-events: none;
 }
 .envelope-front {
   position: absolute;
@@ -215,7 +234,8 @@ a { color: inherit; }
   clip-path: polygon(0 0, 100% 0, 50% 100%);
   background: var(--sand);
   transform-origin: top;
-  transition: transform .75s ease;
+  backface-visibility: visible;
+  transition: transform 1.4s cubic-bezier(.4,0,.2,1);
 }
 .wax-seal {
   position: absolute;
@@ -262,15 +282,21 @@ a { color: inherit; }
 .seal-flower-disc { fill: var(--cream); stroke: var(--brass); stroke-width: 1.1; }
 .seal-flower-head ellipse { fill: var(--olive-light); stroke: var(--olive-dark); stroke-width: .8; }
 .seal-flower-head circle { fill: var(--brass); stroke: var(--cream); stroke-width: .8; }
-.intro.is-opening .envelope { animation-play-state: paused; }
+.intro.is-opening .envelope { z-index: 4; animation-play-state: paused; }
 .intro.is-opening .envelope-flap { transform: rotateX(180deg); }
 .intro.is-opening .wax-seal { opacity: 0; }
 .intro.is-opening .envelope-twine { opacity: 0; }
-.intro.is-opening .envelope-card {
+.intro.is-card-emerging .envelope-card {
   z-index: 6;
-  transform: translateY(-198px) scale(1.04) rotate(-1deg);
+  top: 40%;
+  right: auto;
+  left: 50%;
+  width: min(66vw, 340px);
+  height: min(60vh, 520px);
+  transform: translate(-50%, calc(-50% - clamp(40px, 8vh, 70px))) rotate(-.5deg);
 }
 .intro.is-opening .tap-to-open { animation: none; opacity: 0; }
+.intro.is-opening .skip-intro { opacity: 0; pointer-events: none; }
 .tap-to-open {
   position: relative;
   z-index: 2;
@@ -284,6 +310,151 @@ a { color: inherit; }
   cursor: pointer;
   animation: soft-pulse 1.6s infinite;
   transition: opacity .25s ease;
+}
+.paper-content {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  overflow: hidden;
+  background:
+    repeating-linear-gradient(45deg, rgba(169,139,78,.025) 0 1px, transparent 1px 12px),
+    repeating-linear-gradient(-45deg, rgba(169,139,78,.025) 0 1px, transparent 1px 12px),
+    var(--beige);
+  color: var(--olive);
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+  padding: clamp(22px, 5vh, 48px) 12px clamp(14px, 3vh, 28px);
+  transition: opacity .35s ease, visibility .35s;
+}
+.paper-content::before {
+  position: absolute;
+  inset: 8px;
+  border: 1px solid rgba(169,139,78,.58);
+  content: "";
+  pointer-events: none;
+}
+.intro.is-card-emerging .paper-content {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: .15s;
+}
+.intro.is-card-emerging .envelope-card-names,
+.intro.is-card-emerging .envelope-card-note {
+  opacity: 0;
+  visibility: hidden;
+}
+.paper-card-corner {
+  position: absolute;
+  z-index: 1;
+  color: var(--brass);
+  font-size: clamp(1.7rem, 5vw, 3rem);
+  line-height: 1;
+}
+.paper-content .corner-top-left { top: 8px; left: 8px; }
+.paper-content .corner-top-right { top: 8px; right: 8px; }
+.paper-content .corner-bottom-left { bottom: 8px; left: 8px; }
+.paper-content .corner-bottom-right { right: 8px; bottom: 8px; }
+.paper-bismillah {
+  z-index: 1;
+  margin: 0 0 8px;
+  color: var(--olive);
+  font-family: "Noto Nastaliq Urdu", serif;
+  font-size: clamp(1.05rem, 3.2vw, 1.55rem);
+  line-height: 2.4;
+  text-align: center;
+}
+.paper-arch {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  width: min(100%, 590px);
+  flex: 1;
+  min-height: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(2px, .7vh, 8px);
+  overflow: hidden;
+  padding: clamp(10px, 3vh, 24px) clamp(12px, 4vw, 28px);
+  border: 1px solid var(--brass);
+  border-top-left-radius: 50% 22%;
+  border-top-right-radius: 50% 22%;
+  text-align: center;
+}
+.paper-arch::before {
+  position: absolute;
+  inset: 8px 8px 7px;
+  border: 1px solid rgba(169,139,78,.36);
+  border-top-left-radius: 50% 22%;
+  border-top-right-radius: 50% 22%;
+  content: "";
+  pointer-events: none;
+}
+.paper-flower {
+  color: var(--olive-light);
+  font-size: clamp(1.7rem, 6vw, 3.2rem);
+  line-height: 1;
+}
+.paper-flourish {
+  display: flex;
+  width: min(70%, 220px);
+  align-items: center;
+  justify-content: center;
+  color: var(--brass);
+  font-size: 1.5rem;
+}
+.paper-kicker {
+  margin: 0;
+  color: var(--olive);
+  font-size: clamp(.55rem, 1.8vw, .75rem);
+  letter-spacing: .22em;
+  text-transform: uppercase;
+}
+.paper-name {
+  margin: 0;
+  color: var(--olive);
+  font-size: clamp(1.7rem, 7vw, 3.8rem);
+  line-height: 1;
+}
+.paper-amp {
+  margin: -2px 0;
+  color: var(--olive-light);
+  font-size: clamp(1.5rem, 5vw, 2.3rem);
+  line-height: 1;
+}
+.paper-diamond {
+  color: var(--brass);
+  font-size: .75rem;
+  line-height: 1;
+}
+.paper-invitation-copy {
+  margin: 0;
+  color: var(--olive);
+  font: 500 clamp(.62rem, 2vw, .82rem)/1.6 "Cormorant Garamond", Georgia, serif;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+}
+.paper-urdu {
+  margin: 0;
+  color: var(--olive);
+  font-family: "Noto Nastaliq Urdu", serif;
+  font-size: clamp(.74rem, 2.4vw, .95rem);
+  line-height: 2.4;
+}
+.paper-card-prompt {
+  z-index: 1;
+  margin: 14px 0 0;
+  color: var(--olive-light);
+  font-size: clamp(.58rem, 1.8vw, .75rem);
+  font-weight: 600;
+  letter-spacing: .2em;
+  text-align: center;
+  text-transform: uppercase;
 }
 @keyframes envelope-float { 50% { transform: translateY(-10px); } }
 @keyframes seal-pulse {

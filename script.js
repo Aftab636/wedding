@@ -38,7 +38,7 @@ const EVENTS = [
     name: "Baraat",
     nameUrdu: "بارات",
     chapterTitle: "The main event",
-    contact: { name: "M Aftab", phone: "+923090671822", displayPhone: "03090671822" },
+    contact: { name: "Mian Nayyab", phone: "+923096564166", displayPhone: "03096564166" },
     date: "10 December 2026",
     countdownDate: WEDDING_DATE,
     time: "7:00–10:00 PM",
@@ -51,7 +51,7 @@ const EVENTS = [
     name: "Walima",
     nameUrdu: "ولیمہ",
     chapterTitle: "The reception",
-    contact: { name: "M Aftab", phone: "+923090671822", displayPhone: "03090671822" },
+    contact: { name: "Mehar Tariq", phone: "+923009796795", displayPhone: "0300 9796795" },
     date: "11 December 2026",
     countdownDate: "2026-12-11T19:00:00",
     time: "7:00–10:00 PM",
@@ -114,6 +114,8 @@ function invitationDateLabel() {
 function setInvitationContent() {
   $("#bride-name").textContent = BRIDE_DISPLAY_NAME;
   $("#groom-name").textContent = GROOM_DISPLAY_NAME;
+  $("#opening-bride-name").textContent = BRIDE_DISPLAY_NAME;
+  $("#opening-groom-name").textContent = GROOM_DISPLAY_NAME;
   $("#envelope-names").textContent = `${BRIDE_NAME} & ${GROOM_NAME}`;
   const eventNames = INVITATION.events.map(event => event.name);
   const invitationName = eventNames.length === 1
@@ -460,7 +462,7 @@ function renderCountdown() {
 }
 
 function splitHeroNames() {
-  ["#bride-name", "#groom-name"].forEach((selector, nameIndex) => {
+  ["#groom-name", "#bride-name"].forEach((selector, nameIndex) => {
     const element = $(selector);
     const name = element.textContent;
     element.setAttribute("aria-label", name);
@@ -560,8 +562,9 @@ function setupInvitationOpening() {
   const hero = $("#home");
   let opened = false;
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const openingDelay = reducedMotion ? 0 : 1750;
-  const pageRevealDelay = reducedMotion ? 0 : 300;
+  const envelopeOpenDelay = reducedMotion ? 0 : 1400;
+  const openingDelay = reducedMotion ? 0 : 3800;
+  const pageRevealDelay = reducedMotion ? 0 : 1000;
 
   const unlockAfterFade = event => {
     if (event.target !== intro || event.propertyName !== "opacity") return;
@@ -575,6 +578,9 @@ function setupInvitationOpening() {
     if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) createFallingLeaves();
     window.scrollTo(0, 0);
     intro.classList.add("is-opening");
+    window.setTimeout(() => {
+      intro.classList.add("is-card-emerging");
+    }, envelopeOpenDelay);
     window.setTimeout(() => {
       intro.classList.add("is-gone");
       if (reducedMotion) {
