@@ -1,10 +1,8 @@
 /*
   WEDDING CONTENT — edit this section first:
-  - Set the couple/family names, welcome text, and event details.
+  - Set the couple names, welcome text, event details, and event contacts.
   - Replace each event mapUrl and MAIN_VENUE.mapUrl with your own Google Maps links.
   - WEDDING_DATE is the Baraat date; set each event's countdownDate for its start time.
-  - Edit SHARED_EVENT_MENU below to update the current menu for all events.
-  - Assign different arrays in EVENT_MENUS if an event needs its own dishes.
   - Put the music file at /audio/music.mp3.
   - Share event-specific links such as ?invite=mehndi or combine ids with commas.
 */
@@ -13,11 +11,7 @@ const BRIDE_NAME = "Anmol";
 const GROOM_NAME = "Tariq";
 const BRIDE_DISPLAY_NAME = "Anmol Arshad";
 const GROOM_DISPLAY_NAME = "Mehar Tariq";
-const BRIDE_PARENTAGE = "Daughter of Muhammad Arshad";
-const GROOM_PARENTAGE = "Son of Muhammad Arif";
 const WELCOME_MESSAGE = "Together with our families, we joyfully invite you to celebrate our wedding.";
-const BRIDE_FAMILY = "[Bride's parents' names]";
-const GROOM_FAMILY = "[Groom's parents' names]";
 const MAIN_VENUE = {
   name: "Al-Ghani Palace Marriage Hall",
   address: "5F32+QWP, Kasur, Pakistan",
@@ -29,6 +23,9 @@ const EVENTS = [
   {
     id: "mehndi",
     name: "Mehndi",
+    nameUrdu: "مہندی",
+    chapterTitle: "Dholki night",
+    contact: { name: "M Aftab", phone: "+923090671822", displayPhone: "03090671822" },
     date: "9 December 2026",
     countdownDate: "2026-12-09T19:00:00",
     time: "7:00–10:00 PM",
@@ -39,6 +36,9 @@ const EVENTS = [
   {
     id: "baraat",
     name: "Baraat",
+    nameUrdu: "بارات",
+    chapterTitle: "The main event",
+    contact: { name: "M Aftab", phone: "+923090671822", displayPhone: "03090671822" },
     date: "10 December 2026",
     countdownDate: WEDDING_DATE,
     time: "7:00–10:00 PM",
@@ -49,6 +49,9 @@ const EVENTS = [
   {
     id: "walima",
     name: "Walima",
+    nameUrdu: "ولیمہ",
+    chapterTitle: "The reception",
+    contact: { name: "M Aftab", phone: "+923090671822", displayPhone: "03090671822" },
     date: "11 December 2026",
     countdownDate: "2026-12-11T19:00:00",
     time: "7:00–10:00 PM",
@@ -58,18 +61,6 @@ const EVENTS = [
   }
 ];
 
-const SHARED_EVENT_MENU = [
-  { name: "Starters", icon: "starter", dishes: ["Water", "Cold drinks", "Biryani", "Salad"] },
-  { name: "Main Course", icon: "main", dishes: ["Beef qorma"] },
-  { name: "Breads & Sides", icon: "sides", dishes: ["Naan"] },
-  { name: "Desserts", icon: "dessert", dishes: ["Feerni"] }
-];
-const EVENT_MENUS = {
-  mehndi: SHARED_EVENT_MENU,
-  baraat: SHARED_EVENT_MENU,
-  walima: SHARED_EVENT_MENU
-};
-
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 const dateFormatter = new Intl.DateTimeFormat("en", {
@@ -77,12 +68,6 @@ const dateFormatter = new Intl.DateTimeFormat("en", {
   month: "long",
   year: "numeric"
 });
-const MENU_ICON_PATHS = {
-  starter: '<ellipse class="food-fill" cx="32" cy="39" rx="23" ry="13"/><path d="M9 39c3 9 11 14 23 14s20-5 23-14"/><path class="food-fill" d="m15 34 7-12 8 12zm17 0 7-12 8 12z"/><circle class="food-accent" cx="24" cy="42" r="2"/><circle class="food-accent" cx="37" cy="42" r="2"/><path d="M24 28h1m14 0h1"/>',
-  main: '<path class="food-fill" d="M10 35h44c-1 12-9 19-22 19s-21-7-22-19z"/><path d="M10 35c4-5 40-5 44 0"/><path class="food-fill" d="M18 33c-2-4 1-8 6-8s8 4 6 8zm16 0c-2-4 1-8 6-8s8 4 6 8z"/><path class="food-accent" d="M29 24c-5-5-2-9 2-11 4 4 4 8-2 11zm4 1c2-6 7-7 10-4-2 5-5 7-10 4z"/>',
-  sides: '<ellipse class="food-fill" cx="26" cy="39" rx="20" ry="13" transform="rotate(-12 26 39)"/><ellipse class="food-fill" cx="40" cy="29" rx="17" ry="11" transform="rotate(12 40 29)"/><path d="M15 37c5-3 10-3 15 0m3-12c4-2 8-2 12 0"/><circle class="food-accent" cx="21" cy="42" r="1.5"/><circle class="food-accent" cx="39" cy="31" r="1.5"/>',
-  dessert: '<path class="food-fill" d="M13 35h38c-1 11-8 17-19 17s-18-6-19-17z"/><ellipse class="food-fill" cx="32" cy="35" rx="19" ry="6"/><path d="M48 13 38 32"/><circle class="food-accent" cx="27" cy="33" r="1.5"/><circle class="food-accent" cx="36" cy="36" r="1.5"/><path class="food-accent" d="M30 30c2-5 6-5 8-3-2 4-5 5-8 3z"/>'
-};
 const monthYearFormatter = new Intl.DateTimeFormat("en", {
   month: "long",
   year: "numeric"
@@ -129,11 +114,7 @@ function invitationDateLabel() {
 function setInvitationContent() {
   $("#bride-name").textContent = BRIDE_DISPLAY_NAME;
   $("#groom-name").textContent = GROOM_DISPLAY_NAME;
-  $("#bride-parentage").textContent = BRIDE_PARENTAGE;
-  $("#groom-parentage").textContent = GROOM_PARENTAGE;
   $("#envelope-names").textContent = `${BRIDE_NAME} & ${GROOM_NAME}`;
-  $("#bride-family").textContent = BRIDE_FAMILY;
-  $("#groom-family").textContent = GROOM_FAMILY;
   const eventNames = INVITATION.events.map(event => event.name);
   const invitationName = eventNames.length === 1
     ? eventNames[0]
@@ -168,7 +149,9 @@ function svgIcon(name) {
   const paths = {
     calendar: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/>',
     clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
-    pin: '<path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>'
+    pin: '<path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>',
+    phone: '<path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.79 19.79 0 0 1 3.09 5.18 2 2 0 0 1 5.08 3h3a2 2 0 0 1 2 1.72c.12.9.34 1.78.65 2.62a2 2 0 0 1-.45 2.11L9 10.74a16 16 0 0 0 4.26 4.26l1.29-1.28a2 2 0 0 1 2.11-.45c.84.31 1.72.53 2.62.65A2 2 0 0 1 22 16.92Z"/>',
+    whatsapp: '<path d="M20.5 11.6a8.6 8.6 0 0 1-12.7 7.5L3 20l.9-4.6a8.6 8.6 0 1 1 16.6-3.8Z"/><path d="M8.2 7.7c.2-.5.5-.5.8-.5h.5c.2 0 .4.1.5.4l.8 1.8c.1.3.1.5-.1.7l-.6.7c-.2.2-.2.4 0 .7.5.8 1.2 1.5 2 2 .3.2.5.2.7 0l.7-.8c.2-.2.4-.3.7-.2l1.7.8c.3.1.4.3.4.5 0 .3-.2 1.2-.7 1.6-.5.5-1.2.7-2 .6-1-.1-2.3-.7-3.7-1.9-1.5-1.3-2.4-2.8-2.7-3.8-.3-1 .1-1.9.4-2.6Z"/>'
   };
   const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
   svg.setAttribute("viewBox", "0 0 24 24");
@@ -233,27 +216,54 @@ function createEventCard(event, index) {
   const card = document.createElement("article");
   card.className = `event-card reveal ${index % 2 === 0 ? "from-left" : "from-right"}`;
 
+  const chapterNumber = EVENTS.findIndex(item => item.id === event.id);
+  const chapter = document.createElement("p");
+  chapter.className = "event-chapter";
+  chapter.textContent = `Chapter ${String((chapterNumber < 0 ? index : chapterNumber) + 1).padStart(2, "0")} · ${event.chapterTitle}`;
+  card.append(chapter);
+
   const heading = document.createElement("h3");
   const flower = document.createElement("span");
+  flower.className = "event-flower";
   flower.setAttribute("aria-hidden", "true");
   flower.textContent = "✧";
-  heading.append(flower, document.createTextNode(event.name));
+  const englishName = document.createElement("span");
+  englishName.className = "event-name-english";
+  englishName.textContent = event.name;
+  const urduName = document.createElement("span");
+  urduName.className = "event-name-urdu";
+  urduName.lang = "ur";
+  urduName.dir = "rtl";
+  urduName.textContent = event.nameUrdu;
+  heading.append(flower, englishName, urduName);
   card.append(heading);
 
   const date = document.createElement("p");
   date.className = "event-date";
   date.textContent = event.date;
+  date.prepend(Object.assign(document.createElement("span"), {
+    className: "event-field-label",
+    textContent: "Date · تاریخ"
+  }));
   addEventRow(card, "calendar", date);
 
   const time = document.createElement("p");
   time.className = "event-time";
   time.textContent = event.time;
+  time.prepend(Object.assign(document.createElement("span"), {
+    className: "event-field-label",
+    textContent: "Time · وقت"
+  }));
   addEventRow(card, "clock", time);
 
   const location = document.createElement("div");
   const venue = document.createElement("p");
   venue.className = "event-venue";
   venue.textContent = event.venue;
+  venue.prepend(Object.assign(document.createElement("span"), {
+    className: "event-field-label",
+    textContent: "Venue · مقام"
+  }));
   const address = document.createElement("small");
   address.className = "event-address";
   const addressSegments = event.address.match(/[\u0600-\u06FF]+|[^\u0600-\u06FF]+/g) || [];
@@ -277,7 +287,7 @@ function createEventCard(event, index) {
   mapLink.className = "button button-map";
   mapLink.target = "_blank";
   mapLink.rel = "noopener";
-  mapLink.textContent = "View on Google Maps";
+  mapLink.textContent = "Directions · راستہ";
   configureMapLink(mapLink, event);
   actions.append(mapLink);
   card.append(actions);
@@ -330,123 +340,91 @@ function renderEvents() {
   configureMapLink($("#main-directions"), mapEvent);
 }
 
-function createMenuCard(category) {
-  const card = document.createElement("button");
-  card.className = "menu-card reveal";
-  card.type = "button";
-  card.setAttribute("aria-pressed", "false");
-  card.setAttribute("aria-label", `${category.name} — tap to see dishes`);
+function createContactCard(event) {
+  const card = document.createElement("article");
+  card.className = "contact-card reveal";
 
-  const inner = document.createElement("span");
-  inner.className = "menu-card-inner";
-  const front = document.createElement("span");
-  front.className = "menu-card-face menu-card-front";
-  const seal = document.createElement("span");
-  seal.className = "menu-seal";
-  seal.textContent = `${BRIDE_NAME.trim().charAt(0) || "B"}&${GROOM_NAME.trim().charAt(0) || "G"}`;
-  seal.setAttribute("aria-hidden", "true");
-  const icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-  icon.classList.add("menu-icon");
-  icon.setAttribute("viewBox", "0 0 64 64");
-  icon.setAttribute("fill", "none");
-  icon.setAttribute("stroke", "currentColor");
-  icon.setAttribute("stroke-width", "2.4");
-  icon.setAttribute("stroke-linecap", "round");
-  icon.setAttribute("stroke-linejoin", "round");
-  icon.innerHTML = MENU_ICON_PATHS[category.icon];
-  icon.setAttribute("aria-hidden", "true");
-  const frontName = document.createElement("span");
-  frontName.className = "menu-card-name";
-  frontName.textContent = category.name;
-  const hint = document.createElement("span");
-  hint.className = "menu-card-hint";
-  hint.textContent = "Tap to see dishes";
-  front.append(seal, icon, frontName, hint);
+  const eventName = document.createElement("p");
+  eventName.className = "contact-event-name";
+  eventName.textContent = event.name;
+  const eventNameUrdu = document.createElement("span");
+  eventNameUrdu.lang = "ur";
+  eventNameUrdu.dir = "rtl";
+  eventNameUrdu.textContent = event.nameUrdu;
+  eventName.append(eventNameUrdu);
 
-  const back = document.createElement("span");
-  back.className = "menu-card-face menu-card-back";
-  back.setAttribute("aria-hidden", "true");
-  const backName = document.createElement("span");
-  backName.className = "menu-card-name";
-  backName.textContent = category.name;
-  const dishes = document.createElement("ul");
-  category.dishes.forEach(dish => {
-    const item = document.createElement("li");
-    item.textContent = dish;
-    dishes.append(item);
-  });
-  back.append(backName, dishes);
-  inner.append(front, back);
-  card.append(inner);
+  const icon = document.createElement("span");
+  icon.className = "contact-icon";
+  icon.append(svgIcon("phone"));
 
-  card.addEventListener("click", () => {
-    const isFlipped = card.classList.toggle("is-flipped");
-    card.setAttribute("aria-pressed", String(isFlipped));
-    card.setAttribute("aria-label", `${category.name} — ${isFlipped ? "tap to return" : "tap to see dishes"}`);
-    front.setAttribute("aria-hidden", String(isFlipped));
-    back.setAttribute("aria-hidden", String(!isFlipped));
-  });
+  const label = document.createElement("p");
+  label.className = "contact-person-label";
+  label.textContent = "Contact person · رابطہ";
+
+  const name = document.createElement("h3");
+  name.textContent = event.contact.name;
+
+  const phone = document.createElement("p");
+  phone.className = "contact-phone";
+  phone.textContent = event.contact.displayPhone;
+
+  const divider = document.createElement("div");
+  divider.className = "contact-divider";
+  divider.setAttribute("aria-hidden", "true");
+
+  const actions = document.createElement("div");
+  actions.className = "contact-actions";
+  const call = document.createElement("a");
+  call.className = "button button-call";
+  call.href = `tel:${event.contact.phone}`;
+  call.append(svgIcon("phone"), document.createTextNode("Call"));
+
+  const whatsapp = document.createElement("a");
+  whatsapp.className = "button button-whatsapp";
+  whatsapp.href = `https://wa.me/${event.contact.phone.replace(/\D/g, "")}?text=${encodeURIComponent(`Assalam-o-Alaikum! I have a question about the ${event.name} celebration for ${BRIDE_NAME} & ${GROOM_NAME}.`)}`;
+  whatsapp.target = "_blank";
+  whatsapp.rel = "noopener";
+  whatsapp.append(svgIcon("whatsapp"), document.createTextNode("WhatsApp"));
+
+  actions.append(call, whatsapp);
+  card.append(eventName, icon, label, name, phone, divider, actions);
   return card;
 }
 
-function renderMenus() {
-  const tabs = $("#menu-tabs");
-  const grid = $("#menu-grid");
-  const availableEvents = INVITATION.events.filter(event => EVENT_MENUS[event.id]);
-  if (availableEvents.length === 0) return;
-
-  const showMenu = (selectedEvent, shouldObserve = true) => {
-    $$(".menu-tab", tabs).forEach(tab => {
-      const selected = tab.dataset.eventId === selectedEvent.id;
-      tab.setAttribute("aria-selected", String(selected));
-      tab.tabIndex = selected ? 0 : -1;
-    });
-    grid.setAttribute("aria-labelledby", `menu-tab-${selectedEvent.id}`);
-    grid.replaceChildren(...EVENT_MENUS[selectedEvent.id].map(createMenuCard));
-    if (shouldObserve) observeReveals();
-  };
-
-  availableEvents.forEach((event, index) => {
-    const tab = document.createElement("button");
-    tab.className = "menu-tab";
-    tab.id = `menu-tab-${event.id}`;
-    tab.type = "button";
-    tab.role = "tab";
-    tab.dataset.eventId = event.id;
-    tab.textContent = event.name;
-    tab.setAttribute("aria-controls", "menu-grid");
-    tab.setAttribute("aria-selected", String(index === 0));
-    tab.tabIndex = index === 0 ? 0 : -1;
-    tab.addEventListener("click", () => showMenu(event));
-    tab.addEventListener("keydown", keyEvent => {
-      const currentIndex = availableEvents.findIndex(item => item.id === event.id);
-      let nextIndex = currentIndex;
-      if (keyEvent.key === "ArrowRight") nextIndex = (currentIndex + 1) % availableEvents.length;
-      else if (keyEvent.key === "ArrowLeft") nextIndex = (currentIndex - 1 + availableEvents.length) % availableEvents.length;
-      else if (keyEvent.key === "Home") nextIndex = 0;
-      else if (keyEvent.key === "End") nextIndex = availableEvents.length - 1;
-      else return;
-      keyEvent.preventDefault();
-      const nextEvent = availableEvents[nextIndex];
-      $(`#menu-tab-${nextEvent.id}`).focus();
-      showMenu(nextEvent);
-    });
-    tabs.append(tab);
-  });
-
-  showMenu(availableEvents[0], false);
+function renderContacts() {
+  const contactGrid = $("#contact-grid");
+  contactGrid.classList.add("single-contact");
+  const invitedEvent = INVITATION.events[0];
+  const contactEvent = INVITATION.events.length === 1
+    ? invitedEvent
+    : { ...invitedEvent, name: "Wedding", nameUrdu: "شادی" };
+  contactGrid.append(createContactCard(contactEvent));
 }
 
 function renderCountdown() {
-  const labels = ["Days", "Hours", "Minutes", "Seconds"];
+  const labels = [
+    ["Days", "دن"],
+    ["Hours", "گھنٹے"],
+    ["Minutes", "منٹ"],
+    ["Seconds", "سیکنڈ"]
+  ];
   const grid = $("#countdown-grid");
   const countdownDate = INVITATION.personalized
     ? new Date(INVITATION.events[0]?.countdownDate || WEDDING_DATE)
     : WEDDING_DATE;
-  labels.forEach(label => {
+  labels.forEach(([label, labelUrdu]) => {
     const box = document.createElement("div");
     box.className = "countdown-box reveal";
-    box.innerHTML = `<strong>00</strong><span>${label}</span>`;
+    const number = document.createElement("strong");
+    number.textContent = "00";
+    const englishLabel = document.createElement("span");
+    englishLabel.textContent = label;
+    const urduLabel = document.createElement("span");
+    urduLabel.className = "countdown-label-urdu";
+    urduLabel.lang = "ur";
+    urduLabel.dir = "rtl";
+    urduLabel.textContent = labelUrdu;
+    box.append(number, englishLabel, urduLabel);
     grid.append(box);
   });
 
@@ -524,9 +502,7 @@ function observeReveals() {
   };
   stagger(".countdown-box", 0.18);
   stagger(".event-card", 0.3);
-  stagger(".menu-card", 0.1);
-  stagger(".family-grid .reveal", 0.22);
-
+  stagger(".contact-card", 0.18);
   const observer = new IntersectionObserver(entries => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
@@ -614,6 +590,7 @@ function setupInvitationOpening() {
   }
 
   $("#open-invitation").addEventListener("click", openInvitation);
+  $("#skip-intro").addEventListener("click", openInvitation);
   $("#envelope").addEventListener("click", openInvitation);
 }
 
@@ -655,8 +632,8 @@ function setupMusic() {
 function initialize() {
   setInvitationContent();
   renderEvents();
+  renderContacts();
   renderCountdown();
-  renderMenus();
   splitHeroNames();
   observeReveals();
   setupNavigation();

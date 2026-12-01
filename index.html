@@ -13,7 +13,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%236C7454'/%3E%3Cpath d='M18 45C18 27 30 17 48 16 47 34 37 46 18 45Zm2 2c8-10 15-17 26-26' fill='none' stroke='%23EFE5D0' stroke-linecap='round' stroke-width='3'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Noto+Nastaliq+Urdu&family=Parisienne&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Noto+Nastaliq+Urdu:wght@400;500&family=Parisienne&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
@@ -72,7 +72,10 @@
       </svg>
     </div>
     <button class="envelope" id="envelope" type="button" aria-label="Open the wedding invitation">
-      <span class="envelope-card script" id="envelope-names">Bride &amp; Groom</span>
+      <span class="envelope-card">
+        <span class="envelope-card-names script" id="envelope-names">Bride &amp; Groom</span>
+        <span class="envelope-card-note" lang="ur" dir="rtl">بسم اللہ الرحمن الرحیم</span>
+      </span>
       <span class="envelope-front" aria-hidden="true"></span>
       <span class="envelope-flap" aria-hidden="true"></span>
       <span class="envelope-twine twine-horizontal" aria-hidden="true"></span>
@@ -123,6 +126,7 @@
       </span>
     </button>
     <button class="tap-to-open" id="open-invitation" type="button">Tap to open</button>
+    <button class="skip-intro" id="skip-intro" type="button">Skip intro <span aria-hidden="true">→</span></button>
   </div>
 
   <header class="hero" id="home">
@@ -140,8 +144,7 @@
       <div class="nav-links" id="nav-links">
         <a href="#countdown">Countdown</a>
         <a href="#events">Events</a>
-        <a href="#menus">Menus</a>
-        <a href="#families">Families</a>
+        <a href="#contacts">Contact</a>
       </div>
     </nav>
 
@@ -153,22 +156,38 @@
         <path d="M4 116C30 80 60 50 140 8M40 84c-8-18-2-30 12-38M62 64c0-16 8-24 22-26M88 44c2-14 10-20 22-20M30 92c14-4 24 0 30 12M52 74c14-4 22 0 28 10"/>
       </svg>
       <p class="hero-kicker">Together with their families</p>
+      <p class="hero-invocation" lang="ur" dir="rtl">بسم اللہ الرحمن الرحیم</p>
       <h1 class="couple-name script" id="bride-name">[Bride Name]</h1>
-      <p class="hero-parentage" id="bride-parentage"></p>
       <p class="ampersand script" aria-label="and">&amp;</p>
       <p class="couple-name script" id="groom-name">[Groom Name]</p>
-      <p class="hero-parentage" id="groom-parentage"></p>
       <p class="welcome-message" id="welcome-message">Together with our families, we joyfully invite you to celebrate our wedding.</p>
+      <p class="hero-welcome-urdu" lang="ur" dir="rtl">ہم آپ کو اپنی شادی کی خوشیوں میں شرکت کی دعوت دیتے ہیں</p>
       <p class="wedding-date-pill" id="wedding-date-label"></p>
     </div>
     <a class="scroll-cue" href="#countdown" aria-label="Scroll to the countdown">⌄</a>
   </header>
 
   <main>
+    <section class="section invitation-message-section" id="invitation-message" aria-labelledby="invitation-message-title">
+      <div class="container">
+        <article class="invitation-message reveal">
+          <span class="message-flower" aria-hidden="true">✧</span>
+          <p class="message-invocation" lang="ur" dir="rtl">بسم اللہ الرحمن الرحیم</p>
+          <p class="message-translation">In the name of Allah, the Most Gracious, the Most Merciful</p>
+          <div class="ornament" aria-hidden="true"><span>❧</span></div>
+          <h2 class="section-title" id="invitation-message-title">A message from our family</h2>
+          <p class="message-copy">With the blessings of Allah and the love and duas of our families, we joyfully invite you to celebrate the beginning of a beautiful new chapter.</p>
+          <p class="message-urdu" lang="ur" dir="rtl">آپ کی شرکت ہمارے لیے باعثِ مسرت ہوگی</p>
+          <p class="message-family" id="message-family">With love, the families</p>
+        </article>
+      </div>
+    </section>
+
     <section class="section light-section" id="countdown" aria-labelledby="countdown-title">
       <span class="section-postmark" aria-hidden="true">A&amp;T</span>
       <div class="container">
         <h2 class="section-title reveal" id="countdown-title">Counting down to our day</h2>
+        <p class="section-urdu reveal" lang="ur" dir="rtl">شادی تک باقی وقت</p>
         <div class="ornament reveal" aria-hidden="true"><span>❧</span></div>
         <p class="countdown-note reveal" id="countdown-note">We can't wait to celebrate with you.</p>
         <div class="countdown-grid" id="countdown-grid" aria-label="Time remaining until the wedding"></div>
@@ -179,6 +198,7 @@
       <span class="section-postmark" aria-hidden="true">KASUR</span>
       <div class="container">
         <h2 class="section-title reveal" id="events-title">The celebrations</h2>
+        <p class="section-urdu reveal" lang="ur" dir="rtl">تقریبات</p>
         <div class="ornament reveal" aria-hidden="true"><span>❧</span></div>
         <div class="event-grid" id="event-grid"></div>
 
@@ -206,51 +226,25 @@
       </div>
     </section>
 
-    <section class="section beige-section" id="menus" aria-labelledby="menus-title">
-      <span class="section-postmark" aria-hidden="true">MENU</span>
+    <section class="section beige-section contact-section" id="contacts" aria-labelledby="contacts-title">
+      <span class="section-postmark" aria-hidden="true">رابطہ</span>
       <div class="container">
-        <h2 class="section-title reveal" id="menus-title">A taste of the celebrations</h2>
+        <p class="contact-eyebrow reveal">Any questions?</p>
+        <h2 class="section-title reveal" id="contacts-title">Get in Touch</h2>
+        <p class="section-urdu reveal" lang="ur" dir="rtl">رابطہ</p>
         <div class="ornament reveal" aria-hidden="true"><span>❧</span></div>
-        <p class="section-intro reveal">Each celebration has its own menu. Choose an event, then tap a card to see what&rsquo;s being served.</p>
-        <div class="menu-tabs reveal" id="menu-tabs" role="tablist" aria-label="Choose a wedding event"></div>
-        <div class="menu-grid" id="menu-grid" role="tabpanel" aria-live="polite" aria-label="Event menu"></div>
-        <p class="menu-note reveal">Menu details may change slightly</p>
+        <p class="section-intro reveal">For directions, timings or any help on the day, we are just a call away.</p>
+        <div class="contact-grid" id="contact-grid"></div>
       </div>
     </section>
-
-    <section class="section beige-section families-section" id="families" aria-labelledby="families-title">
-      <span class="section-postmark" aria-hidden="true">FAMILY</span>
-      <div class="container">
-        <h2 class="section-title reveal" id="families-title">With our families</h2>
-        <div class="ornament reveal" aria-hidden="true"><span>❧</span></div>
-        <p class="section-intro reveal">With grateful hearts, we invite you to share in our happiness and celebrate the beginning of our life together.</p>
-        <div class="family-grid">
-          <article class="family-card reveal">
-            <span class="family-stamp" aria-hidden="true">✧</span>
-            <p class="family-label">Bride's family</p>
-            <h3 class="serif" id="bride-family">[Bride's parents' names]</h3>
-          </article>
-          <span class="family-amp script reveal" aria-label="and">&amp;</span>
-          <article class="family-card reveal">
-            <span class="family-stamp" aria-hidden="true">✧</span>
-            <p class="family-label">Groom's family</p>
-            <h3 class="serif" id="groom-family">[Groom's parents' names]</h3>
-          </article>
-        </div>
-      </div>
-    </section>
-
   </main>
 
   <footer class="site-footer">
     <div class="ornament footer-ornament reveal" aria-hidden="true"><span>❧</span></div>
     <p class="thank-you script reveal">Thank you</p>
+    <p class="footer-thank-you-urdu reveal" lang="ur" dir="rtl">آپ کی آمد ہمارے لیے باعثِ خوشی ہوگی</p>
     <p class="footer-couple reveal"><span id="footer-bride">[Bride Name]</span> <span class="footer-amp">&amp;</span> <span id="footer-groom">[Groom Name]</span></p>
     <p class="footer-date reveal" id="footer-date"></p>
-    <address class="footer-contact reveal">
-      <span class="footer-contact-label">For any queries, please contact</span>
-      <a href="tel:+923090671822">Aftab · 03090671822</a>
-    </address>
     <span class="beating-heart" aria-label="with love">♥</span>
   </footer>
 
